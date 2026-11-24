@@ -9,9 +9,6 @@ public class ControleEstoque {
     public void cadastrarProduto(Produto p) {
         produtos.add(p); }
 
-    public void registrarEntrada(Produto p, int qtd) {
-        p.adicionarEstoque(qtd); }
-
     public void registrarSaida(Produto p, int qtd) {
         p.removerEstoque(qtd); }
 

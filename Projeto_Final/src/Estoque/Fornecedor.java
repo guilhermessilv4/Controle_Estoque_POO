@@ -11,8 +11,4 @@ public class Fornecedor {
 
     public String getNome() {
         return nome; }
-
-    String exibirFornecedor(){
-        return "Nome: " + nome + "\tCNPJ: " + cnpj;
-    }
 }

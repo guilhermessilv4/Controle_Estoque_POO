@@ -13,8 +13,6 @@ public abstract class Produto {
         this.fornecedor = fornecedor;
     }
 
-    public void adicionarEstoque(int valor) { this.quantidade += valor; }
-
     public void removerEstoque(int valor) {
         if (valor <= this.quantidade) this.quantidade -= valor;
     }
