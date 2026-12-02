@@ -24,7 +24,7 @@ public class Main {
 
             switch (escolha){
                 case 1:
-                    System.out.println("\n Cadastro de Fornecedor ");
+                    System.out.println("\n--- Cadastro de Fornecedor ---");
                     System.out.print("Nome: ");
                     String nomeFornecedor = sc.nextLine();
                     System.out.print("CNPJ: ");
@@ -39,7 +39,7 @@ public class Main {
                         break;
                     }
 
-                    System.out.println("\n Cadastro de Produto ");
+                    System.out.println("\n--- Cadastro de Produto ---");
                     System.out.print("Nome do Fornecedor para vincular: ");
                     String buscaFornecedor = sc.nextLine();
 
@@ -72,7 +72,7 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.println("\n Registrar Saída ");
+                    System.out.println("\n--- Registrar Saída ---");
                     System.out.print("Nome do Produto: ");
                     String nomeBusca = sc.nextLine();
                     System.out.print("Quantidade a retirar: ");
@@ -94,11 +94,12 @@ public class Main {
 
                 case 4:
                     controle.gerarRelatorio();
+                    System.out.println("\n--- Gerando Relatorio ---");
                     System.out.println("");
                     break;
 
                 case 5:
-                    System.out.println("\n Registrar Entrada ");
+                    System.out.println("\n--- Registrar Entrada ---");
                     System.out.print("Nome do Produto: ");
                     String nomeEntrada = sc.nextLine();
                     System.out.print("Quantidade a adicionar: ");
@@ -117,7 +118,7 @@ public class Main {
                     break;
 
                 case 0:
-                    System.out.println("Encerrando Sistema...");
+                    System.out.println("\n--- Encerrando Sistema... ---");
                     break;
 
                 default:
