@@ -16,6 +16,7 @@ public class Main {
             System.out.println("2 - Cadastrar Produto");
             System.out.println("3 - Registrar Saída");
             System.out.println("4 - Gerar Relatório");
+            System.out.println("5 - Registrar Entrada");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma Opção: ");
             escolha = sc.nextInt();
@@ -80,8 +81,12 @@ public class Main {
                     Produto produtoEncontrado = controle.buscarProduto(nomeBusca);
 
                     if (produtoEncontrado != null) {
-                        controle.registrarSaida(produtoEncontrado, qtdSaida);
-                        System.out.println("Saída registrada!\n");
+                        try {
+                            controle.registrarSaida(produtoEncontrado, qtdSaida);
+                            System.out.println("Saída registrada! Novo estoque: " + produtoEncontrado.getQuantidade() + "\n");
+                        } catch (EstoqueInsuficienteException | IllegalArgumentException e) {
+                            System.out.println("Erro: " + e.getMessage() + "\n");
+                        }
                     } else {
                         System.out.println("Produto não encontrado!\n");
                     }
@@ -90,6 +95,25 @@ public class Main {
                 case 4:
                     controle.gerarRelatorio();
                     System.out.println("");
+                    break;
+
+                case 5:
+                    System.out.println("\n Registrar Entrada ");
+                    System.out.print("Nome do Produto: ");
+                    String nomeEntrada = sc.nextLine();
+                    System.out.print("Quantidade a adicionar: ");
+                    int qtdEntrada = sc.nextInt();
+                    sc.nextLine();
+
+                    Produto produtoEntrada = controle.buscarProduto(nomeEntrada);
+
+                    if (produtoEntrada == null) {
+                        System.out.println("Produto não encontrado!\n");
+                    } else if (controle.registrarEntrada(produtoEntrada, qtdEntrada)) {
+                        System.out.println("Entrada registrada! Novo estoque: " + produtoEntrada.getQuantidade() + "\n");
+                    } else {
+                        System.out.println("Erro: a quantidade deve ser maior que zero!\n");
+                    }
                     break;
 
                 case 0:

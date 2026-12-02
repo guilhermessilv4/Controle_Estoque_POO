@@ -13,8 +13,20 @@ public abstract class Produto {
         this.fornecedor = fornecedor;
     }
 
-    public void removerEstoque(int valor) {
-        if (valor <= this.quantidade) this.quantidade -= valor;
+    public void removerEstoque(int valor) throws EstoqueInsuficienteException {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
+        }
+        if (valor > this.quantidade) {
+            throw new EstoqueInsuficienteException(this.nome, this.quantidade, valor);
+        }
+        this.quantidade -= valor;
+    }
+
+    public boolean adicionarEstoque(int valor) {
+        if (valor <= 0) return false;
+        this.quantidade += valor;
+        return true;
     }
 
     public boolean isEstoqueBaixo() {

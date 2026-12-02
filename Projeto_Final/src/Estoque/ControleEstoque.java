@@ -9,8 +9,11 @@ public class ControleEstoque {
     public void cadastrarProduto(Produto p) {
         produtos.add(p); }
 
-    public void registrarSaida(Produto p, int qtd) {
+    public void registrarSaida(Produto p, int qtd) throws EstoqueInsuficienteException {
         p.removerEstoque(qtd); }
+
+    public boolean registrarEntrada(Produto p, int qtd) {
+        return p.adicionarEstoque(qtd); }
 
     public void gerarRelatorio() {
         System.out.println("--- RELATÓRIO DE ESTOQUE ---");
