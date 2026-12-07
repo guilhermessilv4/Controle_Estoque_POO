@@ -11,4 +11,8 @@ public class Fornecedor {
 
     public String getNome() {
         return nome; }
+
+    public String getCnpj() {
+        return cnpj;
+    }
 }
