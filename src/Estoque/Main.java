@@ -93,9 +93,9 @@ public class Main {
                     break;
 
                 case 4:
+                    System.out.println("\n--- Gerando Relatorio ---\n");
                     controle.gerarRelatorio();
-                    System.out.println("\n--- Gerando Relatorio ---");
-                    System.out.println("");
+                    System.out.println();
                     break;
 
                 case 5:
